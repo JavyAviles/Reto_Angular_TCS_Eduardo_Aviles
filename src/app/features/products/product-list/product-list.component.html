@@ -1,0 +1,71 @@
+<div class="main-container">
+    <header class="header">
+        <div class="logo">🏦 BANCO</div>
+    </header>
+
+    <main class="content">
+        <div class="table-actions">
+            <input type="text" placeholder="Search.." class="search-input" (input)="onSearch($event)">
+            <button class="btn-primary" (click)="navigateToAdd()">Agregar</button>
+        </div>
+
+        <div class="table-container">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Logo</th>
+                        <th>Nombre del producto</th>
+                        <th>Descripción <span class="info-icon">i</span> </th>
+                        <th>Fecha de liberación <span class="info-icon">i</span></th>
+                        <th>Fecha de reestructuración <span class="info-icon">i</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (product of filteredProducts(); track product.id){
+                        <tr>
+                            <td><img [src]="product.logo" alt="logo" class="product-logo"></td>
+                            <td>{{product.name}}</td>
+                            <td>{{product.description}}</td>
+                            <td>{{product.date_release | date:'dd/MM/yyyy'}}</td>
+                            <td>{{product.date_revision | date:'dd/MM/yyyy'}}</td>
+                            <td class="actions-cell">
+                                <div class="dropdown">
+                                    <button class="dropbtn" (click)="toggleMenu(product.id)">⋮</button>
+                                    @if (activeMenuId() === product.id){
+                                        <div class="dropdown-content">
+                                            <a (click)="goToEdit(product)">Editar</a>
+                                            <a (click)="openDeleteConfirm(product)" class="delete-opt">Eliminar</a> 
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="table-footer">
+                <span>{{filteredProducts().length}} Resultados</span>
+                <select (change)="onPageSizeChange($event)" class="page-select">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+        </div>
+    </main>
+</div>
+
+@if (showDeleteModal()){
+    <div class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-body">
+                <p>Estás seguro de eliminar el producto <strong>{{producToDelete()?.name}}</strong>?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" (click)="closeModal()">Cancelar</button>
+                <button class="btn-confirm" (click)="confirmDelete()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+}

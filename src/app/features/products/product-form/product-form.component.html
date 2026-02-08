@@ -1,0 +1,56 @@
+<div class="form-container">
+    <h2>Formulario de registro</h2><hr>
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ID</label>
+                <input 
+                    type="text" formControlName="id"
+                    [class.is-invalid]="productForm.get('id')?.invalid && productForm.get('id')?.touched">
+                    @if (productForm.get('id')?.invalid && productForm.get('id')?.touched){
+                    <span class="error-text">ID no válido</span>
+                }
+            </div>
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" formControlName="name"
+                       [class.is-invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+                    <span class="error-text">Nombre requerido (5-100 caracteres)</span>
+                }
+            </div>
+            <div class="form-group">
+                <label>Descripción</label>
+                <input type="text" formControlName="description"
+                       [class.is-invalid]="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+                @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
+                    <span class="error-text">Descripción requerida (10-200 caracteres)</span>
+                }
+            </div>
+            <div class="form-group">
+                <label>Logo</label>
+                <input type="text" formControlName="logo"
+                       [class.is-invalid]="productForm.get('logo')?.invalid && productForm.get('logo')?.touched">
+                @if (productForm.get('logo')?.invalid && productForm.get('logo')?.touched) {
+                    <span class="error-text">Este campo es requerido!</span>
+                }
+            </div>
+            <div class="form-group">
+                <label>Fecha Liberación</label>
+                <input type="date" formControlName="date_release"
+                       [class.error]="productForm.get('date_release')?.invalid && productForm.get('date_release')?.touched">
+                @if (productForm.get('date_release')?.hasError('dateInvalid')) {
+                <small class="error-text">La fecha debe ser igual o mayor a la fecha actual.</small>
+                }
+            </div>
+            <div class="form-group">
+                <label>Fecha Revisión</label>
+                <input type="date" formControlName="date_revision">
+            </div>
+        </div>
+        <div class="button-container">
+            <button type="button" class="btn-secondary" (click)="onReset()">Reiniciar</button>
+            <button type="submit" class="btn-primary" [disabled]="productForm.invalid">Enviar</button>
+        </div>
+    </form>
+</div>

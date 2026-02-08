@@ -1,0 +1,17 @@
+$primary-yellow: #f9e100;
+$dark-blue: #0f265c;
+$border-gray: #e5e7eb;
+$text-gray: #6b7280;
+$bg-main: #f9fafb;
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body {
+    background-color: $bg-main;
+    margin: 0;
+    font-family: sans-serif;
+}
