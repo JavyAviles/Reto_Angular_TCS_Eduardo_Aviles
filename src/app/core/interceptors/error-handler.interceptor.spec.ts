@@ -1,17 +1,28 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpInterceptorFn } from '@angular/common/http';
-
+import { HttpErrorResponse, HttpRequest } from '@angular/common/http';
 import { errorHandlerInterceptor } from './error-handler.interceptor';
+import { throwError } from 'rxjs';
 
 describe('errorHandlerInterceptor', () => {
-  const interceptor: HttpInterceptorFn = (req, next) => 
-    TestBed.runInInjectionContext(() => errorHandlerInterceptor(req, next));
+  it('should catch error and throw it', (done) => {
+    const mockRequest = new HttpRequest('GET', '/test');
+    
+    const nextSpy = {
+      handle: jest.fn(() => throwError(() => new HttpErrorResponse({ 
+        status: 500, 
+        statusText: 'Server Error' 
+      })))
+    };
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-  });
-
-  it('should be created', () => {
-    expect(interceptor).toBeTruthy();
+    TestBed.runInInjectionContext(() => {
+      errorHandlerInterceptor(mockRequest, nextSpy.handle).subscribe({
+        next: () => fail('El interceptor debería haber capturado el error'),
+        error: (error) => {
+          expect(error).toBeTruthy();
+          expect(error.status).toBe(500);
+          done();
+        }
+      });
+    });
   });
 });
